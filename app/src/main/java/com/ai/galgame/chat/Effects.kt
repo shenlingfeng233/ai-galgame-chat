@@ -172,6 +172,8 @@ internal fun GlassSurface(
 @Composable
 internal fun AmbientBackdrop(modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
+    // OLED 纯黑：背景已是纯黑，跳过柔光，保证背景像素完全不发光。
+    if (scheme.background == Color.Black) return
     val transition = rememberInfiniteTransition(label = "ambient")
     val drift by transition.animateFloat(
         initialValue = 0f,

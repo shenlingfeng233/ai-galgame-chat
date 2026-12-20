@@ -86,14 +86,29 @@ private const val BackupCoverage =
 private const val EndpointError = "请输入有效的 HTTPS 地址（不含凭据、查询参数或片段）。"
 private val geminiModelId = Regex("[A-Za-z0-9][A-Za-z0-9._-]*")
 
+/** 设置的一级菜单项；每项进入后是一个只包含该组内容的二级页面。 */
+internal enum class SettingsPage(val title: String, val summary: String) {
+    Appearance("外观", "深色模式与动态取色"),
+    Models("模型与 API", "默认模型与模型配置"),
+    Search("联网搜索", "自动联网与搜索服务"),
+    Proactive("主动消息与记忆", "主动消息、通知与记忆提取"),
+    Backup("备份与恢复", "导出与恢复 ZIP 备份"),
+    Privacy("隐私与凭据", "数据发送范围与密钥保护")
+}
+
 @Composable
-fun SettingsScreen(
+internal fun SettingsScreen(
     library: Library,
     controller: ChatController,
+    section: SettingsPage? = null,
+    onSectionChange: (SettingsPage?) -> Unit = {},
     dynamicColor: Boolean = false,
     onDynamicColorChange: (Boolean) -> Unit = {},
+    darkMode: DarkMode = DarkMode.System,
+    onDarkModeChange: (DarkMode) -> Unit = {},
+    oledBlack: Boolean = false,
+    onOledBlackChange: (Boolean) -> Unit = {},
 ) {
-    val context = LocalContext.current
     val settings = library.settings
     var showProviderEditor by rememberSaveable { mutableStateOf(false) }
     var editingProviderId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -113,132 +128,157 @@ fun SettingsScreen(
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(24.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        SettingsSection("外观") {
-            SettingsSwitch(
-                label = "动态取色",
-                checked = dynamicColor && dynamicColorSupported,
-                enabled = dynamicColorSupported,
-                onChange = onDynamicColorChange,
-            )
-            SettingsNote(
-                if (dynamicColorSupported) "开启后界面配色跟随系统壁纸的主题色；关闭则使用应用内置配色。更换壁纸后重新打开应用即可更新。"
-                else "动态取色需要 Android 12 及以上系统，当前系统将使用应用内置配色。"
-            )
-        }
+        if (section == null) {
+            SettingsPage.values().forEach { entry ->
+                SettingsEntry(entry) { onSectionChange(entry) }
+            }
+        } else {
+            SettingsCard(section.title) {
+                when (section) {
+                    SettingsPage.Appearance -> {
+                        SettingsChoice(
+                            label = "深色模式",
+                            value = darkMode.label,
+                            choices = DarkMode.values().map { it.label to it },
+                            onSelect = onDarkModeChange,
+                        )
+                        SettingsSwitch(
+                            label = "OLED 纯黑背景",
+                            checked = oledBlack,
+                            onChange = onOledBlackChange,
+                        )
+                        SettingsNote(
+                            if (darkMode == DarkMode.Light) "当前为浅色模式，纯黑背景暂不生效；切到「跟随系统」或「深色」后背景与卡片将使用纯黑。"
+                            else "深色模式下背景与卡片使用纯黑（像素不发光），适合 OLED 屏幕并更省电。卡片保留极暗的层次以便区分。"
+                        )
+                        SettingsSwitch(
+                            label = "动态取色",
+                            checked = dynamicColor && dynamicColorSupported,
+                            enabled = dynamicColorSupported,
+                            onChange = onDynamicColorChange,
+                        )
+                        SettingsNote(
+                            if (dynamicColorSupported) "开启后界面配色跟随系统壁纸的主题色；关闭则使用应用内置配色。更换壁纸后重新打开应用即可更新。"
+                            else "动态取色需要 Android 12 及以上系统，当前系统将使用应用内置配色。"
+                        )
+                    }
 
-        SettingsSection("模型与 API") {
-            SettingsNote("使用你自己的 API Key。聊天内容由本机直接发送到所选模型服务。")
-            val providers = library.providers
-            val providerChoices = providers.map { it.choiceName to it.id }
-            SettingsChoice(
-                label = "默认正文模型",
-                value = providers.firstOrNull { it.id == settings.defaultProviderId }?.choiceName
-                    ?: "自动选择",
-                choices = listOf("自动选择" to null) + providerChoices,
-                onSelect = { id -> controller.store.updateSettings { it.copy(defaultProviderId = id) } },
-            )
-            SettingsChoice(
-                label = "默认选项模型",
-                value = providers.firstOrNull { it.id == settings.optionsProviderId }?.choiceName
-                    ?: "跟随正文模型",
-                choices = listOf("跟随正文模型" to null) + providerChoices,
-                onSelect = { id -> controller.store.updateSettings { it.copy(optionsProviderId = id) } },
-            )
-            if (providers.isEmpty()) SettingsNote("尚无模型配置。添加配置后即可选用。")
-            for (provider in providers) {
-                HorizontalDivider()
-                Text(provider.name, style = MaterialTheme.typography.titleSmall)
-                SettingsNote("${provider.protocol.displayName} · ${provider.model}")
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = {
-                        editingProviderId = provider.id
-                        showProviderEditor = true
-                    }) { Text("编辑 / 测试") }
-                    TextButton(onClick = { deletingProviderId = provider.id }) { Text("删除") }
+                    SettingsPage.Models -> {
+                        SettingsNote("使用你自己的 API Key。聊天内容由本机直接发送到所选模型服务。")
+                        val providers = library.providers
+                        val providerChoices = providers.map { it.choiceName to it.id }
+                        SettingsChoice(
+                            label = "默认正文模型",
+                            value = providers.firstOrNull { it.id == settings.defaultProviderId }?.choiceName
+                                ?: "自动选择",
+                            choices = listOf("自动选择" to null) + providerChoices,
+                            onSelect = { id -> controller.store.updateSettings { it.copy(defaultProviderId = id) } },
+                        )
+                        SettingsChoice(
+                            label = "默认选项模型",
+                            value = providers.firstOrNull { it.id == settings.optionsProviderId }?.choiceName
+                                ?: "跟随正文模型",
+                            choices = listOf("跟随正文模型" to null) + providerChoices,
+                            onSelect = { id -> controller.store.updateSettings { it.copy(optionsProviderId = id) } },
+                        )
+                        if (providers.isEmpty()) SettingsNote("尚无模型配置。添加配置后即可选用。")
+                        for (provider in providers) {
+                            HorizontalDivider()
+                            Text(provider.name, style = MaterialTheme.typography.titleSmall)
+                            SettingsNote("${provider.protocol.displayName} · ${provider.model}")
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TextButton(onClick = {
+                                    editingProviderId = provider.id
+                                    showProviderEditor = true
+                                }) { Text("编辑 / 测试") }
+                                TextButton(onClick = { deletingProviderId = provider.id }) { Text("删除") }
+                            }
+                        }
+                        Button(onClick = {
+                            editingProviderId = null
+                            showProviderEditor = true
+                        }) { Text("添加模型配置") }
+                    }
+
+                    SettingsPage.Search -> {
+                        SettingsSwitch("允许自动联网搜索", settings.searchEnabled) { enabled ->
+                            controller.store.updateSettings { it.copy(searchEnabled = enabled) }
+                        }
+                        val enabledServices = SearchService.values().filter { service ->
+                            library.searches.any { it.service == service && it.enabled }
+                        }
+                        if (settings.searchEnabled && enabledServices.isEmpty()) {
+                            SettingsNote("请先配置并启用至少一个搜索服务。")
+                        }
+                        SettingsChoice(
+                            label = "首选搜索服务",
+                            value = settings.preferredSearch?.let {
+                                if (it in enabledServices) it.displayName else "${it.displayName}（已停用，将自动选择）"
+                            } ?: "自动选择",
+                            choices = listOf("自动选择" to null) + enabledServices.map { it.displayName to it },
+                            onSelect = { service -> controller.store.updateSettings { it.copy(preferredSearch = service) } },
+                        )
+                        for (service in SearchService.values()) {
+                            val config = library.searches.firstOrNull { it.service == service }
+                            HorizontalDivider()
+                            Text(service.displayName, style = MaterialTheme.typography.titleSmall)
+                            SettingsNote(when (config?.enabled) {
+                                true -> "已启用"
+                                false -> "已停用"
+                                null -> "未配置"
+                            })
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TextButton(onClick = { editingSearchName = service.name }) {
+                                    Text(if (config == null) "配置" else "编辑")
+                                }
+                                if (config != null) {
+                                    TextButton(onClick = { deletingSearchName = service.name }) { Text("删除") }
+                                }
+                            }
+                        }
+                    }
+
+                    SettingsPage.Proactive -> {
+                        SettingsSwitch("允许主动消息", settings.proactive) { enabled ->
+                            controller.store.updateSettings { it.copy(proactive = enabled) }
+                        }
+                        SettingsNote("角色仍可单独开启或关闭主动消息。发送时间受系统后台限制和网络状态影响。")
+                        if (settings.proactive) NotificationSettings()
+                        HorizontalDivider()
+                        SettingsSwitch("自动提取角色记忆", settings.extractMemories) { enabled ->
+                            controller.store.updateSettings { it.copy(extractMemories = enabled) }
+                        }
+                    }
+
+                    SettingsPage.Backup -> {
+                        SettingsNote(BackupCoverage)
+                        SettingsNote("备份文件未加密。若选择云端位置，文件将由该存储服务保管。")
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Button(onClick = {
+                                try {
+                                    createBackup.launch("ai-chat-backup.zip")
+                                } catch (_: ActivityNotFoundException) {
+                                    controller.report("无法打开系统文件选择器。")
+                                }
+                            }) { Text("导出备份") }
+                            OutlinedButton(onClick = {
+                                try {
+                                    openBackup.launch(arrayOf("*/*"))
+                                } catch (_: ActivityNotFoundException) {
+                                    controller.report("无法打开系统文件选择器。")
+                                }
+                            }) { Text("恢复备份") }
+                        }
+                    }
+
+                    SettingsPage.Privacy -> {
+                        SettingsNote("聊天正文、相关历史、记忆和附件会按功能需要发送给你配置的模型服务。联网搜索时，搜索查询将发送给所选搜索服务，结果也可能作为上下文发送给模型。")
+                        SettingsNote("API Key 由设备的安全凭据存储保护。请将密钥填在 API Key 栏，勿填入服务地址或额外 JSON。聊天记录等普通本地数据未额外加密。")
+                    }
                 }
             }
-            Button(onClick = {
-                editingProviderId = null
-                showProviderEditor = true
-            }) { Text("添加模型配置") }
-        }
-
-        SettingsSection("联网搜索") {
-            SettingsSwitch("允许自动联网搜索", settings.searchEnabled) { enabled ->
-                controller.store.updateSettings { it.copy(searchEnabled = enabled) }
-            }
-            val enabledServices = SearchService.values().filter { service ->
-                library.searches.any { it.service == service && it.enabled }
-            }
-            if (settings.searchEnabled && enabledServices.isEmpty()) {
-                SettingsNote("请先配置并启用至少一个搜索服务。")
-            }
-            SettingsChoice(
-                label = "首选搜索服务",
-                value = settings.preferredSearch?.let {
-                    if (it in enabledServices) it.displayName else "${it.displayName}（已停用，将自动选择）"
-                } ?: "自动选择",
-                choices = listOf("自动选择" to null) + enabledServices.map { it.displayName to it },
-                onSelect = { service -> controller.store.updateSettings { it.copy(preferredSearch = service) } },
-            )
-            for (service in SearchService.values()) {
-                val config = library.searches.firstOrNull { it.service == service }
-                HorizontalDivider()
-                Text(service.displayName, style = MaterialTheme.typography.titleSmall)
-                SettingsNote(when (config?.enabled) {
-                    true -> "已启用"
-                    false -> "已停用"
-                    null -> "未配置"
-                })
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = { editingSearchName = service.name }) {
-                        Text(if (config == null) "配置" else "编辑")
-                    }
-                    if (config != null) {
-                        TextButton(onClick = { deletingSearchName = service.name }) { Text("删除") }
-                    }
-                }
-            }
-        }
-
-        SettingsSection("主动消息与记忆") {
-            SettingsSwitch("允许主动消息", settings.proactive) { enabled ->
-                controller.store.updateSettings { it.copy(proactive = enabled) }
-            }
-            SettingsNote("角色仍可单独开启或关闭主动消息。发送时间受系统后台限制和网络状态影响。")
-            if (settings.proactive) NotificationSettings()
-            HorizontalDivider()
-            SettingsSwitch("自动提取角色记忆", settings.extractMemories) { enabled ->
-                controller.store.updateSettings { it.copy(extractMemories = enabled) }
-            }
-        }
-
-        SettingsSection("备份与恢复") {
-            SettingsNote(BackupCoverage)
-            SettingsNote("备份文件未加密。若选择云端位置，文件将由该存储服务保管。")
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = {
-                    try {
-                        createBackup.launch("ai-chat-backup.zip")
-                    } catch (_: ActivityNotFoundException) {
-                        controller.report("无法打开系统文件选择器。")
-                    }
-                }) { Text("导出备份") }
-                OutlinedButton(onClick = {
-                    try {
-                        openBackup.launch(arrayOf("*/*"))
-                    } catch (_: ActivityNotFoundException) {
-                        controller.report("无法打开系统文件选择器。")
-                    }
-                }) { Text("恢复备份") }
-            }
-        }
-
-        SettingsSection("隐私与凭据") {
-            SettingsNote("聊天正文、相关历史、记忆和附件会按功能需要发送给你配置的模型服务。联网搜索时，搜索查询将发送给所选搜索服务，结果也可能作为上下文发送给模型。")
-            SettingsNote("API Key 由设备的安全凭据存储保护。请将密钥填在 API Key 栏，勿填入服务地址或额外 JSON。聊天记录等普通本地数据未额外加密。")
         }
     }
 
@@ -668,13 +708,37 @@ private fun NotificationSettings() {
 }
 
 @Composable
-private fun SettingsSection(title: String, content: @Composable () -> Unit) {
+private fun SettingsEntry(page: SettingsPage, onClick: () -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.72f),
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        onClick = onClick,
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(page.title, style = MaterialTheme.typography.titleMedium)
+                Text(page.summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Text("›", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun SettingsCard(title: String, content: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(start = 4.dp))
         Surface(
             shape = MaterialTheme.shapes.large,
-            color = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.72f)
+            color = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.72f),
+            contentColor = MaterialTheme.colorScheme.onSurface
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),

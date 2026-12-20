@@ -306,7 +306,8 @@ internal fun ConversationScreen(
         Surface(
             modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(top = topPadding)
                 .onSizeChanged { modelRowHeightPx = it.height },
-            color = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.9f)
+            color = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.9f),
+            contentColor = MaterialTheme.colorScheme.onSurface
         ) {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(

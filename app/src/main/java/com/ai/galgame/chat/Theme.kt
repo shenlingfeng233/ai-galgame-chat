@@ -16,39 +16,95 @@ import androidx.compose.ui.platform.LocalContext
 internal val dynamicColorSupported: Boolean
     get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
+/** 深色模式的手动选项。 */
+internal enum class DarkMode(val storage: String, val label: String) {
+    System("system", "跟随系统"),
+    Light("light", "浅色"),
+    Dark("dark", "深色");
+
+    companion object {
+        fun from(value: String?): DarkMode = values().firstOrNull { it.storage == value } ?: System
+    }
+}
+
 /**
- * 动态取色开关。独立于资料库，使用 SharedPreferences 记录，备份恢复不会改动它。
+ * 外观设置（动态取色、深色模式与 OLED 纯黑）。独立于资料库，使用 SharedPreferences 记录，备份恢复不会改动它。
  */
 internal object ThemeStore {
     private const val Preferences = "ai-chat-prefs"
     private const val DynamicColorKey = "dynamic_color"
+    private const val DarkModeKey = "dark_mode"
+    private const val OledBlackKey = "oled_black"
+
+    private fun preferences(context: Context) =
+        context.getSharedPreferences(Preferences, Context.MODE_PRIVATE)
 
     fun dynamicColor(context: Context): Boolean =
-        dynamicColorSupported &&
-            context.getSharedPreferences(Preferences, Context.MODE_PRIVATE).getBoolean(DynamicColorKey, true)
+        dynamicColorSupported && preferences(context).getBoolean(DynamicColorKey, true)
 
     fun setDynamicColor(context: Context, enabled: Boolean) {
-        context.getSharedPreferences(Preferences, Context.MODE_PRIVATE).edit()
-            .putBoolean(DynamicColorKey, enabled).apply()
+        preferences(context).edit().putBoolean(DynamicColorKey, enabled).apply()
+    }
+
+    fun darkMode(context: Context): DarkMode = DarkMode.from(preferences(context).getString(DarkModeKey, null))
+
+    fun setDarkMode(context: Context, mode: DarkMode) {
+        preferences(context).edit().putString(DarkModeKey, mode.storage).apply()
+    }
+
+    fun oledBlack(context: Context): Boolean = preferences(context).getBoolean(OledBlackKey, false)
+
+    fun setOledBlack(context: Context, enabled: Boolean) {
+        preferences(context).edit().putBoolean(OledBlackKey, enabled).apply()
     }
 }
+
+/** 当前生效的深色状态：手动选项优先，仅「跟随系统」时读取系统设置。 */
+@Composable
+internal fun isDarkTheme(mode: DarkMode): Boolean = when (mode) {
+    DarkMode.System -> isSystemInDarkTheme()
+    DarkMode.Light -> false
+    DarkMode.Dark -> true
+}
+
+/**
+ * OLED 纯黑：背景与表面改为纯黑（像素完全不发光），容器色保留极暗的层次以便区分卡片。
+ * 只保留前景色与强调色，因此无论内置配色还是动态取色都能直接叠加。
+ */
+private fun ColorScheme.toOledBlack(): ColorScheme = copy(
+    background = Color.Black,
+    surface = Color.Black,
+    surfaceDim = Color.Black,
+    surfaceContainerLowest = Color.Black,
+    surfaceContainerLow = Color(0xFF0A0A0A),
+    surfaceContainer = Color(0xFF101010),
+    surfaceContainerHigh = Color(0xFF161616),
+    surfaceContainerHighest = Color(0xFF1C1C1C),
+    surfaceBright = Color(0xFF1C1C1C),
+)
 
 /**
  * 应用配色方案。
  *
  * 开启动态取色且系统为 Android 12 及以上时，配色跟随系统壁纸提取的主题色；
  * 其余情况回退到应用内置的浅色 / 深色配色。
+ * 深色状态下再叠加 OLED 纯黑（仅在深色时生效）。
  */
 @Composable
-internal fun appColorScheme(dynamicColor: Boolean): ColorScheme {
+internal fun appColorScheme(
+    dynamicColor: Boolean,
+    darkMode: DarkMode = DarkMode.System,
+    oledBlack: Boolean = false,
+): ColorScheme {
     val context = LocalContext.current
-    val dark = isSystemInDarkTheme()
-    return when {
+    val dark = isDarkTheme(darkMode)
+    val scheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
             if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         dark -> NightColors
         else -> DayColors
     }
+    return if (dark && oledBlack) scheme.toOledBlack() else scheme
 }
 
 internal val DayColors = lightColorScheme(

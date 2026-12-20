@@ -1,5 +1,6 @@
 package com.ai.galgame.chat
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -74,6 +75,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -89,6 +91,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -96,6 +99,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
@@ -115,17 +119,40 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) conversationRequest = intent.getStringExtra("conversationId")
         setContent {
             val context = LocalContext.current
+            val view = LocalView.current
             var dynamicColor by remember { mutableStateOf(ThemeStore.dynamicColor(context)) }
+            var darkMode by remember { mutableStateOf(ThemeStore.darkMode(context)) }
+            var oledBlack by remember { mutableStateOf(ThemeStore.oledBlack(context)) }
+            val dark = isDarkTheme(darkMode)
+            SideEffect {
+                val window = (view.context as? Activity)?.window ?: return@SideEffect
+                WindowCompat.getInsetsController(window, view).apply {
+                    isAppearanceLightStatusBars = !dark
+                    isAppearanceLightNavigationBars = !dark
+                }
+            }
             MaterialTheme(
-                colorScheme = appColorScheme(dynamicColor),
+                colorScheme = appColorScheme(dynamicColor, darkMode, oledBlack),
                 shapes = AppShapes
             ) {
                 var welcomed by rememberSaveable { mutableStateOf(WelcomeStore.seen(context)) }
-                Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                // 根容器显式提供内容色：Surface 的 contentColorFor 只匹配精确的主题色，
+                // 自定义颜色（如带透明度的颜色）会得到 Unspecified，未指定颜色的 Text 会退回黑色。
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background,
+                    contentColor = MaterialTheme.colorScheme.onBackground
+                ) {
                     if (welcomed) {
                         ChatShell(controller, attachmentDrafts, conversationRequest, dynamicColor, {
                             ThemeStore.setDynamicColor(context, it)
                             dynamicColor = it
+                        }, darkMode, {
+                            ThemeStore.setDarkMode(context, it)
+                            darkMode = it
+                        }, oledBlack, {
+                            ThemeStore.setOledBlack(context, it)
+                            oledBlack = it
                         }) { conversationRequest = null }
                     }
                     AnimatedVisibility(
@@ -164,7 +191,7 @@ private enum class Page(val title: String, val symbol: String) {
     CharacterEditor("编辑角色", "◉")
 }
 
-private data class Screen(val page: Page, val conversationId: String?, val editorId: String?)
+private data class Screen(val page: Page, val conversationId: String?, val editorId: String?, val settingsSection: SettingsPage?)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -174,6 +201,10 @@ private fun ChatShell(
     conversationRequest: String?,
     dynamicColor: Boolean,
     onDynamicColorChange: (Boolean) -> Unit,
+    darkMode: DarkMode,
+    onDarkModeChange: (DarkMode) -> Unit,
+    oledBlack: Boolean,
+    onOledBlackChange: (Boolean) -> Unit,
     consumeRequest: () -> Unit
 ) {
     val library by controller.state.collectAsStateWithLifecycle()
@@ -185,6 +216,7 @@ private fun ChatShell(
     var memoryCharacterId by rememberSaveable { mutableStateOf<String?>(null) }
     var conversationDetails by rememberSaveable { mutableStateOf(false) }
     var deleteConversationId by rememberSaveable { mutableStateOf<String?>(null) }
+    var settingsSection by rememberSaveable { mutableStateOf<SettingsPage?>(null) }
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
@@ -196,12 +228,18 @@ private fun ChatShell(
     val conversation = library.conversations.find { it.id == conversationId }
         ?: library.conversations.maxByOrNull { it.updated }
     val character = library.characters.find { it.id == conversation?.characterId }
-    val screen = Screen(page, conversation?.id?.takeIf { page == Page.Chat }, characterEditorId.takeIf { page == Page.CharacterEditor })
+    val screen = Screen(page, conversation?.id?.takeIf { page == Page.Chat }, characterEditorId.takeIf { page == Page.CharacterEditor },
+        settingsSection.takeIf { page == Page.Settings })
 
     fun openConversation(id: String) {
         conversationId = id
         conversationDetails = false
         page = Page.Chat
+    }
+
+    fun openSettings() {
+        settingsSection = null
+        page = Page.Settings
     }
 
     fun openEditor(characterId: String?) {
@@ -211,7 +249,11 @@ private fun ChatShell(
     }
 
     fun navigateBack() {
-        page = if (page == Page.CharacterEditor) characterEditorBack else Page.Chat
+        when {
+            page == Page.Settings && settingsSection != null -> settingsSection = null
+            page == Page.CharacterEditor -> page = characterEditorBack
+            else -> page = Page.Chat
+        }
     }
 
     fun confirmConversationDeletion(id: String) {
@@ -249,7 +291,8 @@ private fun ChatShell(
                     .clip(RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp))
                     .backdropBlur(backdrop, 30.dp),
                 drawerShape = RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp),
-                drawerContainerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)
+                drawerContainerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                drawerContentColor = MaterialTheme.colorScheme.onSurface
             ) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
                     Spacer(Modifier.height(20.dp))
@@ -265,6 +308,7 @@ private fun ChatShell(
                             icon = { Text(route.symbol, Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.titleLarge) },
                             selected = page == route || (page == Page.CharacterEditor && route == Page.Characters),
                             onClick = {
+                                settingsSection = null
                                 page = route
                                 scope.launch { drawer.close() }
                             },
@@ -296,6 +340,7 @@ private fun ChatShell(
             Scaffold(
                 modifier = Modifier.fillMaxSize(),
                 containerColor = Color.Transparent,
+                contentColor = MaterialTheme.colorScheme.onBackground,
                 topBar = {},
                 snackbarHost = { SnackbarHost(snackbar, Modifier.imePadding()) }
             ) { padding ->
@@ -305,7 +350,9 @@ private fun ChatShell(
                         modifier = Modifier.widthIn(max = 950.dp).fillMaxSize().clipToBounds(),
                         transitionSpec = {
                             val returning = initialState.page == Page.CharacterEditor ||
-                                (targetState.page == Page.Chat && initialState.page != Page.Chat)
+                                (targetState.page == Page.Chat && initialState.page != Page.Chat) ||
+                                (initialState.page == Page.Settings && initialState.settingsSection != null &&
+                                    targetState.settingsSection == null)
                             val direction = if (returning) -1 else 1
                             val enter = fadeIn(tween(220, delayMillis = 40)) +
                                 slideInHorizontally(tween(320, easing = FastOutSlowInEasing)) { it / 12 * direction } +
@@ -329,7 +376,7 @@ private fun ChatShell(
                                         ConversationScreen(library, session, library.characters.find { it.id == session.characterId },
                                             generation, controller, attachmentDrafts, barHeight,
                                             ::openConversation,
-                                            onSettings = { page = Page.Settings },
+                                            onSettings = ::openSettings,
                                             onDetails = { conversationDetails = true })
                                     } else if (destination.conversationId == null) EmptyPanel(
                                         "叙", "开启一段故事", "先选择一个角色，再开始你们的对话。", "新建聊天"
@@ -393,7 +440,17 @@ private fun ChatShell(
                                         runCatching { controller.store.deleteMemory(id) }
                                             .onFailure { controller.report("无法删除记忆") }
                                     })
-                                Page.Settings -> SettingsScreen(library, controller, dynamicColor, onDynamicColorChange)
+                                Page.Settings -> SettingsScreen(
+                                    library, controller,
+                                    section = destination.settingsSection,
+                                    onSectionChange = { settingsSection = it },
+                                    dynamicColor = dynamicColor,
+                                    onDynamicColorChange = onDynamicColorChange,
+                                    darkMode = darkMode,
+                                    onDarkModeChange = onDarkModeChange,
+                                    oledBlack = oledBlack,
+                                    onOledBlackChange = onOledBlackChange,
+                                )
                             }
                         }
                     }
@@ -414,6 +471,7 @@ private fun ChatShell(
                             val title = when (page) {
                                 Page.Chat -> conversation?.displayTitle() ?: "叙间"
                                 Page.CharacterEditor -> if (characterEditorId == null) "新建角色" else "编辑角色"
+                                Page.Settings -> settingsSection?.title ?: Page.Settings.title
                                 else -> page.title
                             }
                             Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -429,7 +487,7 @@ private fun ChatShell(
                         }
                     },
                     navigationIcon = {
-                        if (page == Page.CharacterEditor) {
+                        if (page == Page.CharacterEditor || (page == Page.Settings && settingsSection != null)) {
                             GlyphButton("‹", "返回", ::navigateBack)
                         } else {
                             GlyphButton("☰", "打开导航", { scope.launch { drawer.open() } })
@@ -457,7 +515,7 @@ private fun ChatShell(
             onOpenSource = ::openConversation,
             onOpenSettings = {
                 conversationDetails = false
-                page = Page.Settings
+                openSettings()
             },
             onDelete = { confirmConversationDeletion(conversation.id) }
         )
