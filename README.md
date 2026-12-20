@@ -1,6 +1,6 @@
 # 旮旯给木の专家
 
-版本 1.9，支持 Android 8.1（API 27）及以上。[签名 APK](app/build/outputs/apk/release/app-release-v1.9-signed.apk)
+版本 1.9，支持 Android 8.1（API 27）及以上。APK 未随仓库提供，可在本目录执行 `./gradlew :app:assembleRelease` 构建。
 
 1.9 新增动态取色：Android 12 及以上可在「设置 → 外观」开启「动态取色」，界面配色跟随系统壁纸的主题色，浅色与深色模式都会同步；关闭或系统低于 Android 12 时使用应用内置配色。该开关记录在本机，不随备份恢复改变。
 
