@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 快捷菜单「你只是要拖动图标对吧」的图标：应用主色圆底 + 白色四向移动箭头。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#5A5B8C"
+        android:pathData="M24,0A24,24 0 1,1 24,48A24,24 0 1,1 24,0z" />
+    <group
+        android:scaleX="1.1"
+        android:scaleY="1.1"
+        android:translateX="10.8"
+        android:translateY="10.8">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M10,9h4V6h3l-5,-5 -5,5h3v3zM9,10H6v3l-5,-5 5,-5v3h3v4zM23,8l-5,-5v3h-3v4h3v3l5,-5zM14,15h-4v3H7l5,5 5,-5h-3v-3z" />
+    </group>
+</vector>

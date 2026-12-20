@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 桌面长按应用图标时显示的快捷菜单。两项都只是打开应用，不带任何参数。 -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="stay"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_stay"
+        android:shortcutShortLabel="@string/shortcut_stay"
+        android:shortcutLongLabel="@string/shortcut_stay">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="com.ai.galgame.chat"
+            android:targetClass="com.ai.galgame.chat.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="drag"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_drag"
+        android:shortcutShortLabel="@string/shortcut_drag"
+        android:shortcutLongLabel="@string/shortcut_drag">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="com.ai.galgame.chat"
+            android:targetClass="com.ai.galgame.chat.MainActivity" />
+    </shortcut>
+</shortcuts>

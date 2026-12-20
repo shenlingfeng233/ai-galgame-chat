@@ -1,0 +1,2724 @@
+[
+  {
+    "vendor": "OpenAI",
+    "model": "GPT-6.2 Astra",
+    "api_id": "gpt-6.2-astra",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "OpenAI",
+    "model": "GPT-6.2 Sol",
+    "api_id": "gpt-6.2-sol",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "OpenAI",
+    "model": "GPT-6.1 Terra",
+    "api_id": "gpt-6.1-terra",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "OpenAI",
+    "model": "GPT-6 Luna",
+    "api_id": "gpt-6-luna",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "OpenAI",
+    "model": "GPT-6.1 Sol",
+    "api_id": "gpt-6.1-sol",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "OpenAI",
+    "model": "GPT-6 Astra",
+    "api_id": "gpt-6-astra",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "OpenAI",
+    "model": "GPT-5.6 Sol",
+    "api_id": "gpt-5.6-sol",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "OpenAI",
+    "model": "GPT-5.6 Terra",
+    "api_id": "gpt-5.6-terra",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "OpenAI",
+    "model": "GPT-5.6 Luna",
+    "api_id": "gpt-5.6-luna",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "OpenAI",
+    "model": "GPT-5.6 Cyber",
+    "api_id": "gpt-5.6-cyber",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "default": null,
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "OpenAI",
+    "model": "o3",
+    "api_id": "o3",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "OpenAI",
+    "model": "gpt-oss-120b",
+    "api_id": "gpt-oss-120b",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "OpenAI",
+    "model": "gpt-oss-20b",
+    "api_id": "gpt-oss-20b",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "Anthropic",
+    "model": "Claude Opus 5.5",
+    "api_id": "claude-opus-5-5",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "output_config.effort"
+  },
+  {
+    "vendor": "Anthropic",
+    "model": "Claude Sonnet 5.5",
+    "api_id": "claude-sonnet-5-5",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "output_config.effort"
+  },
+  {
+    "vendor": "Anthropic",
+    "model": "Claude Haiku 5.5",
+    "api_id": "claude-haiku-5-5",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "output_config.effort"
+  },
+  {
+    "vendor": "Anthropic",
+    "model": "Claude Fable 5.2",
+    "api_id": "claude-fable-5-2",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "output_config.effort"
+  },
+  {
+    "vendor": "Anthropic",
+    "model": "Claude Fable 5.1",
+    "api_id": "claude-fable-5-1",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "output_config.effort"
+  },
+  {
+    "vendor": "Anthropic",
+    "model": "Claude Opus 5",
+    "api_id": "claude-opus-5",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "output_config.effort"
+  },
+  {
+    "vendor": "Anthropic",
+    "model": "Claude Sonnet 5",
+    "api_id": "claude-sonnet-5",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "output_config.effort"
+  },
+  {
+    "vendor": "Anthropic",
+    "model": "Claude Opus 4.8",
+    "api_id": "claude-opus-4-8",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "output_config.effort"
+  },
+  {
+    "vendor": "Anthropic",
+    "model": "Claude Opus 4.7",
+    "api_id": "claude-opus-4-7",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "output_config.effort"
+  },
+  {
+    "vendor": "Anthropic",
+    "model": "Claude Opus 4.6",
+    "api_id": "claude-opus-4-6",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "output_config.effort"
+  },
+  {
+    "vendor": "Anthropic",
+    "model": "Claude Sonnet 4.6",
+    "api_id": "claude-sonnet-4-6",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "output_config.effort"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemini 4 Neon",
+    "api_id": "gemini-4-neon",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "thinking_level"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemini 4 Hydrogen",
+    "api_id": "gemini-4-hydrogen",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "thinking_level"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemini 4 Argon",
+    "api_id": "gemini-4-argon",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "thinking_level"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemini 4 Carbon",
+    "api_id": "gemini-4-carbon",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "thinking_level"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemini 3.8 Flash",
+    "api_id": "gemini-3.8-flash",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "thinking_level"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemini 3.7 Flash",
+    "api_id": "gemini-3.7-flash",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "thinking_level"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemini 3.6 Flash",
+    "api_id": "gemini-3.6-flash",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "minimal",
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "thinking_level"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemini 3.5 Flash",
+    "api_id": "gemini-3.5-flash",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "minimal",
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "thinking_level"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemini 3.5 Flash Lite",
+    "api_id": "gemini-3.5-flash-lite",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "minimal",
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "minimal",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "thinking_level"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemini 3.1 Pro",
+    "api_id": "gemini-3.1-pro",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "thinking_level"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemini 3.1 Flash Lite",
+    "api_id": "gemini-3.1-flash-lite",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "minimal",
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "minimal",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "thinking_level"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemini 3 Flash",
+    "api_id": "gemini-3-flash-preview",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "minimal",
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "thinking_level"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemini Omni 1.2 Flash",
+    "api_id": "gemini-omni-1.2-flash",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "high"
+    ],
+    "default": "low",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "thinking_level"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemini Omni 1.1 Flash",
+    "api_id": "gemini-omni-1.1-flash",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "high"
+    ],
+    "default": "low",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "thinking_level"
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemma 4 31B",
+    "api_id": "gemma-4-31b-it",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  },
+  {
+    "vendor": "Google",
+    "model": "Gemma 4 26B A4B",
+    "api_id": "gemma-4-26b-a4b-it",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  },
+  {
+    "vendor": "xAI",
+    "model": "Grok 4.7",
+    "api_id": "grok-4.7",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "xAI",
+    "model": "Grok 4.6",
+    "api_id": "grok-4.6",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "xAI",
+    "model": "Grok 4.5",
+    "api_id": "grok-4.5",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "xAI",
+    "model": "Grok 4.3",
+    "api_id": "grok-4.3",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "low",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "xAI",
+    "model": "Grok 4.20 Multi-Agent",
+    "api_id": "grok-4.20-multi-agent",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "Meta",
+    "model": "Muse Ember",
+    "api_id": "muse-ember",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "max",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "Meta",
+    "model": "Muse Wonder",
+    "api_id": "muse-wonder",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "Meta",
+    "model": "Muse Spark",
+    "api_id": "muse-spark",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": null,
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "Meta",
+    "model": "Muse Spark 1.3",
+    "api_id": "muse-spark-1.3",
+    "input_modalities": [
+      "text",
+      "image",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "Meta",
+    "model": "Muse Glimmer 30B",
+    "api_id": "muse-glimmer-30b",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning.effort"
+  },
+  {
+    "vendor": "Meta",
+    "model": "Llama 4 Maverick",
+    "api_id": "llama-4-maverick",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  },
+  {
+    "vendor": "Meta",
+    "model": "Llama 4 Scout",
+    "api_id": "llama-4-scout",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  },
+  {
+    "vendor": "Meta",
+    "model": "Muse Spark Open 816B-A42B",
+    "api_id": "muse-spark-open-816b-a42b",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "default": "xhigh",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "Mistral",
+    "model": "Mistral Large 4",
+    "api_id": "mistral-large-4-0",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "high"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "Mistral",
+    "model": "Mistral Medium 3.5",
+    "api_id": "mistral-medium-3-5",
+    "input_modalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "high"
+    ],
+    "default": "none",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "Mistral",
+    "model": "Mistral Small 4",
+    "api_id": "mistral-small-2603",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "high"
+    ],
+    "default": "none",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "Mistral",
+    "model": "Mistral Small 3.2 24B",
+    "api_id": "mistral-small-3.2-24b",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  },
+  {
+    "vendor": "Mistral",
+    "model": "Magistral",
+    "api_id": "magistral-medium",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": false,
+    "param": "prompt_mode"
+  },
+  {
+    "vendor": "DeepSeek",
+    "model": "DeepSeek-V4.1-Flash",
+    "api_id": "deepseek-flash",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "high",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "thinking.type + reasoning_effort"
+  },
+  {
+    "vendor": "DeepSeek",
+    "model": "DeepSeek-V4.1-Flash",
+    "api_id": "deepseek-v4.1-flash",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "high",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "thinking.type + reasoning_effort"
+  },
+  {
+    "vendor": "DeepSeek",
+    "model": "DeepSeek-V4.1-Flash",
+    "api_id": "deepseek-v4.1-flash-1017",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "high",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "thinking.type + reasoning_effort"
+  },
+  {
+    "vendor": "DeepSeek",
+    "model": "DeepSeek-V4-Pro",
+    "api_id": "deepseek-v4-pro",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "high",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "thinking.type + reasoning_effort"
+  },
+  {
+    "vendor": "DeepSeek",
+    "model": "DeepSeek-V4-Pro",
+    "api_id": "deepseek-v4-pro-0813",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "high",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "thinking.type + reasoning_effort"
+  },
+  {
+    "vendor": "DeepSeek",
+    "model": "DeepSeek-V4",
+    "api_id": "deepseek-v4",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "high",
+      "max"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "thinking.type + reasoning_effort"
+  },
+  {
+    "vendor": "Alibaba Qwen",
+    "model": "Qwen4-Max",
+    "api_id": "qwen4-max",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "high",
+      "xhigh"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort + enable_thinking"
+  },
+  {
+    "vendor": "Alibaba Qwen",
+    "model": "Qwen4-35B-A3B",
+    "api_id": "qwen4-35b-a3b",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "high",
+      "xhigh"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "Alibaba Qwen",
+    "model": "Qwen3.8-Max",
+    "api_id": "qwen3.8-max",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "xhigh"
+    ],
+    "default": "xhigh",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort + enable_thinking"
+  },
+  {
+    "vendor": "Alibaba Qwen",
+    "model": "Qwen3.8-27B",
+    "api_id": "qwen3.8-27b",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "xhigh"
+    ],
+    "default": "xhigh",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort + enable_thinking"
+  },
+  {
+    "vendor": "Alibaba Qwen",
+    "model": "Qwen3.8-Flash-Next",
+    "api_id": "qwen3.8-flash-next",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "xhigh"
+    ],
+    "default": "xhigh",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort + enable_thinking"
+  },
+  {
+    "vendor": "Alibaba Qwen",
+    "model": "Qwen3-VL / QvQ",
+    "api_id": "qwen3-vl-plus",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "high"
+    ],
+    "default": "high",
+    "adjustable": false,
+    "can_disable": true,
+    "param": "enable_thinking"
+  },
+  {
+    "vendor": "Zhipu GLM",
+    "model": "GLM-5.4",
+    "api_id": "glm-5.4",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "high",
+      "max"
+    ],
+    "default": "max",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "Zhipu GLM",
+    "model": "GLM-5.3",
+    "api_id": "glm-5.3",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "high",
+      "max"
+    ],
+    "default": "max",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "Zhipu GLM",
+    "model": "GLM-5.3-Flash",
+    "api_id": "glm-5.3-flash",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "high",
+      "max"
+    ],
+    "default": "max",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "Zhipu GLM",
+    "model": "GLM-5.2",
+    "api_id": "glm-5.2",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "max",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort + thinking.type"
+  },
+  {
+    "vendor": "Moonshot Kimi",
+    "model": "Kimi K3.1 Pro",
+    "api_id": "kimi-k3.1-pro",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "high",
+      "max"
+    ],
+    "default": "max",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "Moonshot Kimi",
+    "model": "Kimi K3",
+    "api_id": "kimi-k3",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "high",
+      "max"
+    ],
+    "default": "max",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "Moonshot Kimi",
+    "model": "Kimi K2.7 Code",
+    "api_id": "kimi-k2.7-code",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": false,
+    "param": null
+  },
+  {
+    "vendor": "Tencent Hunyuan",
+    "model": "Hunyuan Hy4",
+    "api_id": "hy4",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "high"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "chat_template_kwargs.reasoning_effort"
+  },
+  {
+    "vendor": "Tencent Hunyuan",
+    "model": "Hunyuan Hy4 Flash",
+    "api_id": "hy4-flash",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "high"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": true,
+    "param": "chat_template_kwargs.reasoning_effort"
+  },
+  {
+    "vendor": "Tencent Hunyuan",
+    "model": "Hunyuan Hy4-preview",
+    "api_id": "hy4-preview",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "high"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "chat_template_kwargs.reasoning_effort"
+  },
+  {
+    "vendor": "Tencent Hunyuan",
+    "model": "Hunyuan Hy3",
+    "api_id": "hy3",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "high"
+    ],
+    "default": "none",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "chat_template_kwargs.reasoning_effort"
+  },
+  {
+    "vendor": "ByteDance Doubao",
+    "model": "Doubao Seed 2.1 Turbo",
+    "api_id": "seed-2-1-turbo",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": true,
+    "param": "reasoning"
+  },
+  {
+    "vendor": "ByteDance Doubao",
+    "model": "Doubao Seed 2.0 Pro",
+    "api_id": "doubao-seed-2.0-pro",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": null,
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "ByteDance Doubao",
+    "model": "Doubao Seed 2.0 Lite",
+    "api_id": "seed-2.0-lite",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "minimal",
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "ByteDance Doubao",
+    "model": "Doubao Seed 2.0 Mini",
+    "api_id": "seed-2.0-mini",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "minimal",
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "MiniMax",
+    "model": "MiniMax-M4",
+    "api_id": "minimax-m4",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "max",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort / output_config.effort"
+  },
+  {
+    "vendor": "MiniMax",
+    "model": "MiniMax-M3.1-Flash",
+    "api_id": "minimax-m3.1-flash",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "max",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort / output_config.effort"
+  },
+  {
+    "vendor": "MiniMax",
+    "model": "MiniMax-M3",
+    "api_id": "minimax-m3",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "high"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": true,
+    "param": "thinking.type"
+  },
+  {
+    "vendor": "MiniMax",
+    "model": "MiniMax-M2.7",
+    "api_id": "minimax-m2.7",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  },
+  {
+    "vendor": "Xiaomi MiMo",
+    "model": "MiMo v2.6 Pro",
+    "api_id": "mimo-v2.6-pro",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": null,
+    "adjustable": true,
+    "can_disable": true,
+    "param": "thinking.type + reasoning.effort"
+  },
+  {
+    "vendor": "Xiaomi MiMo",
+    "model": "MiMo v2.6 Flash",
+    "api_id": "mimo-v2.6-flash",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": null,
+    "adjustable": true,
+    "can_disable": true,
+    "param": "thinking.type + reasoning.effort"
+  },
+  {
+    "vendor": "StepFun",
+    "model": "Step 5",
+    "api_id": "step-5",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "max",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "StepFun",
+    "model": "Step 5 Preview",
+    "api_id": "step-5-preview",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "StepFun",
+    "model": "Step 3.7 Flash",
+    "api_id": "step-3.7-flash",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "StepFun",
+    "model": "Step 3.5 Flash",
+    "api_id": "step-3.5-flash",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "low",
+      "high"
+    ],
+    "default": null,
+    "adjustable": true,
+    "can_disable": false,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "Baidu ERNIE",
+    "model": "ERNIE 4.5 / 5",
+    "api_id": "ernie-4.5-turbo",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  },
+  {
+    "vendor": "NVIDIA",
+    "model": "Nemotron 3 Super",
+    "api_id": "nemotron-3-super-120b-a12b",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "medium"
+    ],
+    "default": "medium",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "NVIDIA",
+    "model": "Nemotron 3 Ultra",
+    "api_id": "nemotron-3-ultra-550b-a55b",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "medium",
+      "high"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "NVIDIA",
+    "model": "Nemotron 3 Nano 30B A3B",
+    "api_id": "nemotron-3-nano-30b-a3b",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": true,
+    "param": "reasoning"
+  },
+  {
+    "vendor": "NVIDIA",
+    "model": "Nemotron 3 Nano Omni",
+    "api_id": "nemotron-3-nano-omni-30b-a3b-reasoning",
+    "input_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": true,
+    "param": "reasoning"
+  },
+  {
+    "vendor": "NVIDIA",
+    "model": "Nemotron 3.5 Lightning",
+    "api_id": "nemotron-3.5-lightning",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": true,
+    "param": "reasoning"
+  },
+  {
+    "vendor": "NVIDIA",
+    "model": "Nemotron 3.5 Super VL",
+    "api_id": "nemotron-3.5-super-vl",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": true,
+    "param": "reasoning"
+  },
+  {
+    "vendor": "Agnes AI",
+    "model": "Agnes 3.0 Pro",
+    "api_id": "agnes-3.0-pro",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": true,
+    "param": "chat_template_kwargs.enable_thinking"
+  },
+  {
+    "vendor": "Agnes AI",
+    "model": "Agnes 3.0 Flash",
+    "api_id": "agnes-3.0-flash",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": true,
+    "param": "chat_template_kwargs.enable_thinking"
+  },
+  {
+    "vendor": "Agnes AI",
+    "model": "Agnes 2.5 Pro",
+    "api_id": "agnes-2.5-pro",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": true,
+    "param": "chat_template_kwargs.enable_thinking"
+  },
+  {
+    "vendor": "Agnes AI",
+    "model": "Agnes 2.5 Pro Beta",
+    "api_id": "agnes-2.5-pro-beta",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": true,
+    "param": "chat_template_kwargs.enable_thinking"
+  },
+  {
+    "vendor": "Agnes AI",
+    "model": "Agnes 2.5 Pro Theta",
+    "api_id": "agnes-2.5-pro-theta",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": true,
+    "param": "chat_template_kwargs.enable_thinking"
+  },
+  {
+    "vendor": "Agnes AI",
+    "model": "Agnes 2.5 Pro Alpha",
+    "api_id": "agnes-2.5-pro-alpha",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": true,
+    "param": "chat_template_kwargs.enable_thinking"
+  },
+  {
+    "vendor": "Agnes AI",
+    "model": "Agnes 2.5 Flash",
+    "api_id": "agnes-2.5-flash",
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none"
+    ],
+    "default": null,
+    "adjustable": false,
+    "can_disable": true,
+    "param": "chat_template_kwargs.enable_thinking"
+  },
+  {
+    "vendor": "Agnes AI",
+    "model": "Agnes Sys1 1.0",
+    "api_id": "agnes-sys1-1.0",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  },
+  {
+    "vendor": "Agnes AI",
+    "model": "Agnes Image 2.1 Flash",
+    "api_id": "agnes-image-2.1-flash",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "image"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  },
+  {
+    "vendor": "Agnes AI",
+    "model": "Agnes Video 2.5",
+    "api_id": "agnes-video-2.5",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "video"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  },
+  {
+    "vendor": "Agnes AI",
+    "model": "Agnes Video 2.5 Flash",
+    "api_id": "agnes-video-2.5-flash",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "video"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  },
+  {
+    "vendor": "IBM",
+    "model": "Granite 4.2 8B",
+    "api_id": "granite-4.2-8b",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": true,
+    "efforts": [
+      "none",
+      "low",
+      "high"
+    ],
+    "default": "high",
+    "adjustable": true,
+    "can_disable": true,
+    "param": "reasoning_effort"
+  },
+  {
+    "vendor": "Microsoft",
+    "model": "Phi-4",
+    "api_id": "phi-4",
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  },
+  {
+    "vendor": "Cohere",
+    "model": "Command A+",
+    "api_id": "command-a-plus",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  },
+  {
+    "vendor": "Amazon",
+    "model": "Nova Pro",
+    "api_id": "nova-pro-v1",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  },
+  {
+    "vendor": "Amazon",
+    "model": "Nova Lite",
+    "api_id": "nova-lite-v1",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "reasoning_supported": false,
+    "efforts": [
+      "none"
+    ],
+    "default": "none",
+    "adjustable": false,
+    "can_disable": null,
+    "param": null
+  }
+]
