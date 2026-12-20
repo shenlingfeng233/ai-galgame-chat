@@ -1,4 +1,4 @@
-# 旮旯给木の专家 · 功能说明
+# 旮旯给木の专家
 
 版本 1.9，支持 Android 8.1（API 27）及以上。[签名 APK](app/build/outputs/apk/release/app-release-v1.9-signed.apk)
 
